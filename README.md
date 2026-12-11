@@ -1,75 +1,128 @@
-# React + TypeScript + Vite
+# Pulso Abierto
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicación web para consultar cotizaciones de criptomonedas, buscar activos, visualizar sus detalles y guardar criptomonedas favoritas.
 
-Currently, two official plugins are available:
+**Aplicación publicada:** https://pulso-abierto-react.netlify.app
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Repositorio:** https://github.com/MarkitosLaBaja/pulso-abierto-react
 
-## React Compiler
+## Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19
+- TypeScript
+- Vite
+- React Router
+- Zustand
+- Zod
+- Vitest
+- React Testing Library
+- ESLint
 
-## Expanding the ESLint configuration
+## Funcionalidades
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Consulta de cotizaciones de criptomonedas.
+- Selección de moneda: USD, EUR y ARS.
+- Búsqueda y validación de criptomonedas.
+- Navegación hacia páginas de detalle mediante rutas dinámicas.
+- Gestión de criptomonedas favoritas.
+- Persistencia de favoritos al actualizar la página.
+- Diseño adaptable a dispositivos móviles y escritorio.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Instalación
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Clonar el repositorio:
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+git clone https://github.com/MarkitosLaBaja/pulso-abierto-react.git
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Ingresar a la carpeta:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+cd pulso-abierto-react
 ```
+
+Instalar dependencias:
+
+```bash
+npm install
+```
+
+## Comandos disponibles
+
+Iniciar el servidor de desarrollo:
+
+```bash
+npm run dev
+```
+
+Ejecutar los tests:
+
+```bash
+npm run test:run
+```
+
+Ejecutar ESLint:
+
+```bash
+npm run lint
+```
+
+Generar la versión de producción:
+
+```bash
+npm run build
+```
+
+Previsualizar la versión de producción:
+
+```bash
+npm run preview
+```
+
+## Variables de entorno
+
+El proyecto no requiere variables de entorno adicionales para su configuración actual.
+
+No se deben publicar claves privadas, contraseñas ni credenciales en el repositorio.
+
+## Mejora de mantenibilidad realizada
+
+**Problema identificado:**
+
+En `HomePage.tsx` se encontraba una definición del tipo de estado de la aplicación repetida mediante una unión de valores (`initial`, `loading`, `success`, `empty` y `error`).
+
+**Cambio realizado:**
+
+Se reutilizó el tipo `AppStatus`, centralizado en `src/types/app.ts`, mediante su importación en `HomePage.tsx`.
+
+**Beneficio:**
+
+Se evita duplicar definiciones, se facilita el mantenimiento del código y se mantiene una única referencia para los estados de la aplicación.
+
+**Verificaciones de regresión:**
+
+Se ejecutaron las pruebas automatizadas y se comprobó que la modificación no afectara el funcionamiento existente.
+
+## Verificación final
+
+Fecha de verificación: 11/12/2026.
+
+- Tests automatizados: 6 de 6 aprobados.
+- Build de producción: ejecutado correctamente.
+- ESLint: comando ejecutado.
+- Preview local: funcionamiento comprobado.
+- Despliegue en Netlify: realizado correctamente.
+- Aplicación publicada: funcionamiento comprobado manualmente.
+- Navegación, búsqueda, favoritos y selección de moneda: verificados.
+- Diseño adaptable: comprobado en escritorio y móvil.
+
+## Despliegue
+
+La aplicación está publicada mediante Netlify y conectada al repositorio de GitHub.
+
+**URL pública:**
+
+https://pulso-abierto-react.netlify.app
+
+El despliegue se actualiza automáticamente cuando se realizan cambios y se publican en la rama `main` del repositorio.
