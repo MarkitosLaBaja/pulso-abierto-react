@@ -1,0 +1,359 @@
+
+/* Estilos generales */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #20242a;
+}
+
+/* Contenedor principal */
+#root,
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* Títulos */
+h1 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+h2 {
+    font-size: 24px;
+}
+
+/* Textos */
+p {
+    color: #c5c5c5;
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+p, h1, h2, h3 {
+    overflow-wrap: anywhere;
+}
+
+/* Organización de las secciones */
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 0;
+    border: 1px solid #e5e7eb;
+}
+
+/* Organización de las cotizaciones */
+.resultados,
+.crypto-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 20px;
+}
+
+/* Tarjetas de las criptomonedas */
+.tarjeta,
+.crypto-card {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    min-width: 0;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tarjeta h3,
+.crypto-card h3 {
+    font-size: 20px;
+}
+
+.tarjeta p,
+.crypto-price {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* Botones */
+button {
+    padding: 12px 20px;
+    min-height: 44px;
+    border: none;
+    border-radius: 6px;
+    background-color: #4169e1;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #3154bd;
+}
+
+/* Botón deshabilitado durante la consulta */
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Foco visible para teclado */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #ffd166;
+    outline-offset: 3px;
+}
+
+/* Enlaces */
+a {
+    color: #8ab4ff;
+}
+
+/* Evitar desbordamientos */
+img,
+input {
+    max-width: 100%;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .resultados,
+    .crypto-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    button {
+        width: 100%;
+    }
+}
+
+/* Adaptación a tablets */
+@media (min-width: 601px) and (max-width: 850px) {
+    .resultados,
+    .crypto-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+/* Logo Bitcoin del encabezado */
+.header-bitcoin-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #00d4aa;
+    border-radius: 8px;
+    color: #00d4aa;
+    font-size: 27px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 15px;
+}
+
+.header-label {
+    margin: 0;
+    text-align: right;
+}
+@media (max-width: 600px) {
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .header-label {
+        font-size: 12px;
+    }
+}
+/* Alineación de cotizaciones disponibles */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.currency-label {
+    margin-left: auto;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Adaptación a celulares */
+@media (max-width: 600px) {
+    .section-heading {
+        flex-wrap: wrap;
+    }
+
+    .currency-label {
+        margin-left: auto;
+    }
+}
+/* Colores del diseño claro */
+p {
+    color: #5f6873;
+}
+
+h1, h2, h3 {
+    color: #20242a;
+}
+
+.crypto-name {
+    color: #20242a;
+}
+
+.crypto-price {
+    color: #00a889;
+}
+
+.crypto-ticker {
+    color: #7b8490;
+}
+/* Títulos y mensajes destacados en turquesa */
+.eyebrow {
+    color: #00d4aa;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.demo-message {
+    color: #00d4aa;
+    font-weight: 700;
+}
+
+.demo-message p {
+    color: #00d4aa;
+    font-weight: 700;
+}
+
+/* Mantener los demás textos en negro */
+.header-label,
+.section-heading h2 {
+    color: #20242a;
+}
+
+.field-error {
+    margin: 0;
+    color: #b42318;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.form-group input[aria-invalid="true"],
+.form-group select [aria-invalid="true"] {
+    border-color: #b42318;
+}
+/* Logo Bitcoin del título principal */
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #20242a;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.brand-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid #00d4aa;
+    border-radius: 8px;
+    color: #00d4aa;
+    font-size: 27px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+/* Posicionar el corazón abajo a la derecha */
+.crypto-card {
+    position: relative;
+    padding-bottom: 70px;
+}
+
+.favorite-button {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+
+    width: 42px;
+    height: 42px;
+    min-height: 42px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #f4f6f8;
+    color: #00a889;
+    border: 1px solid #e5e7eb;
+    border-radius: 50%;
+    font-size: 22px;
+}
+
+.favorite-button:hover {
+    background-color: #e9eef3;
+}
+/* Organización de los botones en detalles */
+.detail-actions {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+/* Botones de la pantalla de detalle */
+.detail-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.detail-actions button {
+    width: auto;
+}
+
+.favorite-detail-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #00a889;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.favorite-detail-button:hover {
+    background-color: #008f74;
+}
